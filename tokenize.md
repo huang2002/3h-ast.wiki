@@ -1,0 +1,22 @@
+# tokenize
+
+```ts
+const tokenizeDefaults: {
+    normalSymbols: Set<string>;
+    globSymbols: Set<string>;
+    numberCharacters: Set<string>;
+    numberSuffixes: Set<string>;
+    spaceCharacters: Set<string>;
+};
+type TokenizeOptions = typeof tokenizeDefaults;
+
+/**
+ * Split source code into tokens
+ */const tokenize: (source: string, options?: Partial<{
+    normalSymbols: Set<string>;
+    globSymbols: Set<string>;
+    numberCharacters: Set<string>;
+    numberSuffixes: Set<string>;
+    spaceCharacters: Set<string>;
+}> | undefined) => string[];
+```
