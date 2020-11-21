@@ -1,31 +1,38 @@
 # token2ast
 
 ```ts
-type ASTNode = {
-    type: 'glob';
-    value: string;
+type ASTNodeBase<T, U> = {
+    type: T;
     offset: number;
-} | {
-    type: 'number';
+    line: number;
+} & U;
+
+type GlobNode = ASTNodeBase<'glob', {
+    value: string;
+}>;
+
+type NumberNode = ASTNodeBase<'number', {
     value: string;
     suffix: string;
-    offset: number;
-} | {
-    type: 'word';
+}>;
+
+type WordNode = ASTNodeBase<'word', {
     value: string;
-    offset: number;
-} | {
-    type: 'symbol';
+}>;
+
+type SymbolNode = ASTNodeBase<'symbol', {
     value: string;
-    offset: number;
-} | {
-    type: 'span';
+}>;
+
+type SpanNode = ASTNodeBase<'span', {
     start: string;
     stop: string;
-    body: ASTNode[];
-    offset: number;
-};
-interface ASTOptions extends TokenizeOptions {
+    body: readonly ASTNode[];
+}>;
+
+type ASTNode = GlobNode | NumberNode | WordNode | SymbolNode | SpanNode;
+
+interface ASTOptions extends TokenizeOptions {
     spanSymbols: Map<string, string>;
 }
 
@@ -34,9 +41,26 @@ type ASTNode = {
  * '(' -> ')'
  * '[' -> ']'
  * '{' -> '}'
- */const astDefaults: ASTOptions;
+ */
+const astDefaults: ASTOptions;
+
+interface ASTResult {
+    /**
+     * The result of the AST parsing
+     */
+    ast: readonly ASTNode[];
+    /**
+     * The character offset of the upcoming character
+     */
+    stopOffset: number;
+    /**
+     * The line number of the last line
+     */
+    stopLine: number;
+}
 
 /**
  * Convert tokens to AST nodes
- */const token2ast: (tokens: string[], options?: Partial<ASTOptions> | undefined, initOffset?: number, cursorStart?: number, cursorStop?: number) => ASTNode[];
+ */
+const token2ast: (tokens: string[], options?: Partial<ASTOptions> | undefined, initOffset?: number, initLine?: number, cursorStart?: number, cursorStop?: number) => ASTResult;
 ```
