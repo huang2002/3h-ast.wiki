@@ -5,6 +5,7 @@ const tokenizeDefaults: {
     normalSymbols: Set<string>;
     globSymbols: Set<string>;
     numberCharacters: Set<string>;
+    extendedNumberCharacters: Set<string>;
     numberSuffixes: Set<string>;
     spaceCharacters: Set<string>;
     escapeCharacters: Map<string, string>;
@@ -19,6 +20,7 @@ const tokenize: (source: string, options?: Partial<{
     normalSymbols: Set<string>;
     globSymbols: Set<string>;
     numberCharacters: Set<string>;
+    extendedNumberCharacters: Set<string>;
     numberSuffixes: Set<string>;
     spaceCharacters: Set<string>;
     escapeCharacters: Map<string, string>;
