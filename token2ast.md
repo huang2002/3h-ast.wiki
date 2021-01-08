@@ -1,30 +1,31 @@
 # token2ast
 
 ```ts
-type ASTNodeBase<T, U> = {
+type ASTNodeTemplate<T, U> = {
     type: T;
     offset: number;
     line: number;
+    column: number;
 } & U;
 
-type GlobNode = ASTNodeBase<'glob', {
+type GlobNode = ASTNodeTemplate<'glob', {
     value: string;
 }>;
 
-type NumberNode = ASTNodeBase<'number', {
+type NumberNode = ASTNodeTemplate<'number', {
     value: string;
     suffix: string;
 }>;
 
-type WordNode = ASTNodeBase<'word', {
+type WordNode = ASTNodeTemplate<'word', {
     value: string;
 }>;
 
-type SymbolNode = ASTNodeBase<'symbol', {
+type SymbolNode = ASTNodeTemplate<'symbol', {
     value: string;
 }>;
 
-type SpanNode = ASTNodeBase<'span', {
+type SpanNode = ASTNodeTemplate<'span', {
     start: string;
     stop: string;
     body: readonly ASTNode[];
@@ -57,10 +58,14 @@ interface ASTResult {
      * The line number of the last line
      */
     stopLine: number;
+    /**
+     * The number of the last column
+     */
+    stopColumn: number;
 }
 
 /**
  * Convert tokens to AST nodes
  */
-const token2ast: (tokens: string[], options?: Partial<ASTOptions> | undefined, initOffset?: number, initLine?: number, cursorStart?: number, cursorStop?: number) => ASTResult;
+const token2ast: (tokens: string[], options?: Partial<ASTOptions> | undefined, initOffset?: number, initLine?: number, initColumn?: number, cursorStart?: number, cursorStop?: number) => ASTResult;
 ```
