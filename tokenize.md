@@ -3,6 +3,8 @@
 ```ts
 const tokenizeDefaults: {
     normalSymbols: Set<string>;
+    twoCharacterSymbols: Set<string>;
+    threeCharacterSymbols: Set<string>;
     globSymbols: Set<string>;
     numberCharacters: Set<string>;
     extendedNumberCharacters: Set<string>;
@@ -18,6 +20,8 @@ type TokenizeOptions = typeof tokenizeDefaults;
  */
 const tokenize: (source: string, options?: Partial<{
     normalSymbols: Set<string>;
+    twoCharacterSymbols: Set<string>;
+    threeCharacterSymbols: Set<string>;
     globSymbols: Set<string>;
     numberCharacters: Set<string>;
     extendedNumberCharacters: Set<string>;
