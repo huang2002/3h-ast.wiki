@@ -11,7 +11,6 @@ const tokenizeDefaults: {
     extendedNumberCharacters: Set<string>;
     numberSuffixes: Set<string>;
     spaceCharacters: Set<string>;
-    escapeCharacters: Map<string, string>;
 };
 
 type TokenizeOptions = typeof tokenizeDefaults;
@@ -29,6 +28,5 @@ const tokenize: (source: string, options?: Partial<{
     extendedNumberCharacters: Set<string>;
     numberSuffixes: Set<string>;
     spaceCharacters: Set<string>;
-    escapeCharacters: Map<string, string>;
 }> | undefined) => string[];
 ```

@@ -35,6 +35,7 @@ type ASTNode = GlobNode | NumberNode | WordNode | SymbolNode | SpanNode;
 
 interface ASTOptions extends TokenizeOptions {
     spanSymbols: Map<string, string>;
+    escapeCharacters: Map<string, string>;
 }
 
 /**
